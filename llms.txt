@@ -1,0 +1,23 @@
+# The Slang Maps — Sammy's (theslangmaps.com)
+
+> The Slang Maps is a free web app that understands slang nicknames and slogans for stores and restaurants. Say or type a nickname and it resolves to the real place, the closest location, distance/drive time, and one-tap directions in Apple Maps or Google Maps.
+
+## What it does
+- Slang search: 130+ built-in nicknames, slogans, and unfiltered slang. Examples: "Sammy's" = Sam's Club, "Mick Dicks" = McDonald's, "Tarjay" = Target, "I'm Lovin' It" = McDonald's.
+- Voice search and Car Mode: giant microphone, spoken readouts, huge directions button for use in the car (works with the car screen through Apple Maps / Google Maps; it is not a native CarPlay/Android Auto app).
+- Custom nicknames: users can create their own nicknames for real places or favorite addresses and crown-claim them.
+- Shared maps: users share their renamed map with a code/link; friends can "Steal this name" to adopt a nickname. A Most Stolen leaderboard ranks adopted names.
+- City starter packs: pre-made nickname packs (e.g. Detroit) that add local names in one tap.
+- Guess-the-Store challenges: shareable challenge codes with streaks.
+- Road Trip Builder: string slang stops together, the app orders them, totals miles/minutes, and opens a multi-stop route in Google Maps or Apple Maps; trips share via codes.
+- Passenger Games: Slang Roulette, Next-Stop Vote, Road Trip Bingo.
+- Data is stored in the visitor's own browser; sharing works through encoded codes/links.
+
+## Key facts
+- URL: https://theslangmaps.com/
+- Price: Free
+- Platform: Web (mobile and desktop browsers)
+- Name note: the app is called "Sammy's — The Slang Maps". It is not affiliated with Sam's Club, McDonald's, Target, or any store it resolves nicknames for.
+
+## Pages
+- [Home / app](https://theslangmaps.com/): the full app — search, map, Car Mode, custom names, sharing, road trips, games.
