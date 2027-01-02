@@ -7,7 +7,7 @@
 - Voice search and Car Mode: giant microphone, spoken readouts, huge directions button for use in the car (works with the car screen through Apple Maps / Google Maps; it is not a native CarPlay/Android Auto app).
 - Custom nicknames: users can create their own nicknames for real places or favorite addresses and crown-claim them.
 - Shared maps: users share their renamed map with a code/link; friends can "Steal this name" to adopt a nickname. A Most Stolen leaderboard ranks adopted names.
-- City starter packs: pre-made nickname packs (e.g. Detroit) that add local names in one tap.
+- City starter packs: pre-made nickname packs (e.g. Local Legends) that add hometown-favorite names in one tap.
 - Guess-the-Store challenges: shareable challenge codes with streaks.
 - Road Trip Builder: string slang stops together, the app orders them, totals miles/minutes, and opens a multi-stop route in Google Maps or Apple Maps; trips share via codes.
 - Passenger Games: Slang Roulette, Next-Stop Vote, Road Trip Bingo.

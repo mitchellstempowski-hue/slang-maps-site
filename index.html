@@ -253,11 +253,12 @@ footer{color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:26px;text
       <div class="chips" id="quickChips"></div>
       <div class="locbar">
         <button id="locBtn" type="button">📍 Use my location</button>
-        <button id="resetLocBtn" type="button">⌂ Start from Troy, MI</button>
+        <button id="resetLocBtn" type="button">🌍 Clear starting point</button>
         <button id="carBtn" type="button" style="background:#101828;color:#fff;border-color:#101828;font-size:16px">🚗 CAR MODE</button>
         <button id="speakBtn" type="button">🔊 Speak the result</button>
       </div>
-      <div class="mic-sub" id="originLabel">Starting point: Troy, MI · Distances are straight-line miles with estimated drive times</div>
+      <div class="mic-sub" id="originLabel">No starting point set yet — share your location or type a city below, anywhere on Earth. Sammy's works worldwide.</div>
+      <form class="search-row" id="cityForm" style="margin-top:10px"><input id="cityInput" type="text" placeholder="Or type a city / place — e.g. Austin, London, Denver…" aria-label="Type a city or place"><button class="go" type="submit">Set place →</button></form>
     </div>
 
     <div class="noresult" id="noResult"></div>
@@ -323,7 +324,7 @@ footer{color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:26px;text
       <form class="teach-grid" id="teachForm">
         <input id="teachSlang" type="text" placeholder="Your nickname — e.g. “Mick Dicks”" required aria-label="Your nickname">
         <input id="teachBrand" type="text" placeholder="Real place — e.g. McDonald's" required aria-label="Real place name">
-        <input id="teachAddr" class="wide" type="text" placeholder="Optional: your favorite location's street address — e.g. 31020 John R Rd, Madison Heights, MI (this CLAIMS that spot 👑)" aria-label="Favorite location street address">
+        <input id="teachAddr" class="wide" type="text" placeholder="Optional: your favorite location's street address — e.g. 221B Baker Street, London (this CLAIMS that spot 👑)" aria-label="Favorite location street address">
         <button class="btn primary" type="submit" style="justify-content:center">Teach it + Claim it 👑</button>
       </form>
       <div class="hint">Pair a nickname with a specific address and you <b>claim that spot</b> — it gets a 👑 on your map and in every map you share. Nicknames are saved on this device only. Remove one with the ×.</div>
@@ -378,7 +379,7 @@ footer{color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:26px;text
       <button class="btn share" id="shareMapBtn" type="button" style="width:auto;padding:13px 22px">↗ Share My Map</button>
     </div>
     <div class="panel" style="margin-top:16px">
-      <h3 style="padding-bottom:12px">The Renamed Map — Troy, MI area</h3>
+      <h3 style="padding-bottom:12px">The Renamed Map — your corner of the whole wide world</h3>
       <div id="socialMap"></div>
     </div>
     <form class="search-row" id="importForm" style="margin-top:14px">
@@ -408,7 +409,7 @@ footer{color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:26px;text
         <button class="btn primary" type="submit">+ Add Stop</button>
       </form>
       <div class="preset-row" id="presetRow">
-        <button type="button" class="preset" data-preset="classics">🏙️ Michigan Classics Run</button>
+        <button type="button" class="preset" data-preset="classics">🏙️ Classics Run</button>
         <button type="button" class="preset" data-preset="latenight">🌙 Late-Night Crawl</button>
         <button type="button" class="preset" data-preset="coffee">☕ Coffee Chaos Run</button>
         <button type="button" class="preset" data-preset="errands">🧺 Errands Speedrun</button>
@@ -489,7 +490,7 @@ footer{color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:26px;text
   </div>
 
   <footer>
-    <p><b>The Slang Maps</b> · starring Sammy's · <b>theslangmaps.com</b><br>Troy, MI locations shown for Sam's Club, Costco, Target, Walmart, Meijer, Kroger, Starbucks, Tim Hortons &amp; The Home Depot are real, verified addresses. For every other brand, Sammy's hands you to Google / Apple Maps for the live nearest result rather than guessing an address. Drive times are estimates. Car Mode works with your car's screen through Apple Maps / Google Maps directions — once directions start, your maps app takes over the car display.</p>
+    <p><b>The Slang Maps</b> · starring Sammy's · <b>theslangmaps.com</b><br>Sammy's works everywhere on Earth: it finds the real nearest location around YOUR starting point — your live location or any city you type — using OpenStreetMap data, and hands off to Google / Apple Maps for the live route. No hometown, no service area, no limits. Drive times are estimates. Car Mode works with your car's screen through Apple Maps / Google Maps directions — once directions start, your maps app takes over the car display.</p>
   </footer>
 </div>
 <style>
@@ -727,39 +728,11 @@ input:focus,select:focus{box-shadow:0 0 0 4px rgba(14,154,125,.16)}
 <script>
 (function(){
 "use strict";
-/* ---------- Verified Troy-area locations (real addresses, checked Dec 30, 2026) ---------- */
-var LOCATIONS = {
-  "Sam's Club":[
-    {name:"Sam's Club — Madison Heights", addr:"31020 John R Rd, Madison Heights, MI 48071", lat:42.52147, lon:-83.10495},
-    {name:"Sam's Club — Utica", addr:"45600 Utica Park Blvd, Utica, MI 48315", lat:42.63080, lon:-83.00821},
-    {name:"Sam's Club — Southfield", addr:"22500 W 8 Mile Rd, Southfield, MI 48033", lat:42.44482, lon:-83.26376}
-  ],
-  "Costco":[
-    {name:"Costco — Madison Heights", addr:"30550 Stephenson Hwy, Madison Heights, MI 48071", lat:42.51571, lon:-83.11747}
-  ],
-  "Target":[
-    {name:"Target — Troy", addr:"1301 Coolidge Hwy, Troy, MI 48084", lat:42.54519, lon:-83.19024}
-  ],
-  "Walmart":[
-    {name:"Walmart Supercenter — Troy", addr:"2001 W Maple Rd, Troy, MI 48084", lat:42.54427, lon:-83.17244}
-  ],
-  "Meijer":[
-    {name:"Meijer — Troy", addr:"2955 Coolidge Hwy, Troy, MI 48084", lat:42.56020, lon:-83.18714}
-  ],
-  "Kroger":[
-    {name:"Kroger — Troy", addr:"1237 Coolidge Hwy, Troy, MI 48084", lat:42.54243, lon:-83.18973}
-  ],
-  "Starbucks":[
-    {name:"Starbucks — Big Beaver, Troy", addr:"1921 E Big Beaver Rd, Troy, MI 48083", lat:42.56455, lon:-83.10993}
-  ],
-  "Tim Hortons":[
-    {name:"Tim Hortons — Big Beaver, Troy", addr:"507 E Big Beaver Rd, Troy, MI 48083", lat:42.56328, lon:-83.13805},
-    {name:"Tim Hortons — Rochester Rd, Troy", addr:"3331 Rochester Rd, Troy, MI 48083", lat:42.56792, lon:-83.12861}
-  ],
-  "The Home Depot":[
-    {name:"The Home Depot — Troy", addr:"1177 Coolidge Hwy, Troy, MI 48084", lat:42.54036, lon:-83.18782}
-  ]
-};
+/* ---------- Global resolution: dictionary maps nickname -> brand only.
+   Nearest REAL locations are resolved live around the visitor via the
+   free, keyless OpenStreetMap Overpass API (expanding radius), with a
+   Google/Apple Maps brand-search handoff as fallback. No fixed addresses. ---------- */
+var LOCATIONS = {}; /* legacy compat: intentionally empty, nothing is baked in */
 /* ---------- The dictionary: [slang, real brand, category, why, type] ---------- */
 var S = [
 ["Sammy's","Sam's Club","Warehouse","The one that started it all. Sam's, but make it family.","nickname"],
@@ -790,7 +763,7 @@ var S = [
 ["Dunkies","Dunkin'","Coffee","New England's term of endearment for Dunkin'.","nickname"],
 ["DD","Dunkin'","Coffee","The pink-and-orange initials on every corner.","nickname"],
 ["America Runs on Dunkin'","Dunkin'","Slogans","Dunkin's slogan — and a lifestyle for some of us.","slogan"],
-["Timmy's","Tim Hortons","Coffee","Michigan and Canada agree: it's Timmy's.","nickname"],
+["Timmy's","Tim Hortons","Coffee","Canada and half the internet agree: it's Timmy's.","nickname"],
 ["Timmies","Tim Hortons","Coffee","Timmy's, plural — because there's always another one.","nickname"],
 ["Timmy Ho's","Tim Hortons","Coffee","For when Timmy's feels too formal.","nickname"],
 ["Hortons","Tim Hortons","Coffee","Dropping the first name, keeping the donuts.","nickname"],
@@ -823,7 +796,7 @@ var S = [
 ["JJ's","Jimmy John's","Fast Food","Jimmy John's initials.","nickname"],
 ["Dom's","Domino's","Fast Food","Domino's, on a first-name basis.","nickname"],
 ["Little Sleazers","Little Caesars","Fast Food","Said lovingly since the first Hot-N-Ready.","nickname"],
-["Pizza Pizza Place","Little Caesars","Fast Food","Michigan-born chain, Michigan-born nickname energy.","nickname"],
+["Pizza Pizza Place","Little Caesars","Fast Food","Born as a pizza chain, raised on nickname energy.","nickname"],
 ["Pizza! Pizza!","Little Caesars","Slogans","Little Caesars' chant since 1979.","slogan"],
 ["Papa's","Papa Johns","Fast Food","Papa Johns, possessive and proud.","nickname"],
 ["Pop's Chicken","Popeyes","Fast Food","Popeyes, said like family owns it.","nickname"],
@@ -836,9 +809,9 @@ var S = [
 ["ButterBurger Place","Culver's","Fast Food","Culver's ButterBurgers did this to themselves.","nickname"],
 ["The Castle","White Castle","Fast Food","Home of the original slider.","nickname"],
 ["Sliders Place","White Castle","Fast Food","You don't buy one. You buy a sack.","nickname"],
-["Meijer's","Meijer","Grocery","Every Michigander adds the 's. Every single one.","nickname"],
+["Meijer's","Meijer","Grocery","Every regular adds the 's. Every single one.","nickname"],
 ["Meijers","Meijer","Grocery","See above — the 's is load-bearing.","nickname"],
-["Kroger's","Kroger","Grocery","Same Michigan 's rule applies at Kroger.","nickname"],
+["Kroger's","Kroger","Grocery","Same possessive 's rule applies at Kroger.","nickname"],
 ["Krogers","Kroger","Grocery","Kroger, pluralized by habit.","nickname"],
 ["Pub Sub Place","Publix","Grocery","People drive past three delis for a Publix sub.","nickname"],
 ["The Butt Store","H-E-B","Grocery","Founded by the Butt family — Howard E. Butt. Real name, real nickname.","nickname"],
@@ -894,7 +867,8 @@ var S = [
 ["Dick's","Dick's Sporting Goods","Unfiltered","It's literally the store's name. Take it up with Dick.","unfiltered"]
 ];
 /* ---------- State ---------- */
-var origin = {lat:42.56239, lon:-83.15408, label:"Troy, MI"};
+var origin = null; /* {lat, lon, label} — set only from the visitor: geolocation or a typed city. No default place. */
+var resolvedCache = {};
 var current = null; /* {slang, brand, note, type, mine} */
 var map = null, markers = [];
 var CUSTOM_KEY = "sammys-custom-slang-v1";
@@ -915,9 +889,74 @@ function driveMins(mi){ return Math.max(3, Math.round(mi*2.3+3)); }
 function $(id){ return document.getElementById(id); }
 var toastT=null;
 function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove("show");},3400); }
-function mapsSearchURL(brand){ return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(brand+" near "+origin.label); }
-function appleSearchURL(brand){ return "https://maps.apple.com/?q="+encodeURIComponent(brand+" near "+origin.label); }
-function dirURL(loc){ return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(origin.label)+"&destination="+encodeURIComponent(loc.name+" "+loc.addr); }
+function originParam(){ return origin ? (origin.lat+","+origin.lon) : ""; }
+function mapsSearchURL(brand){ if(origin) return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(brand+" near "+origin.lat+","+origin.lon); return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(brand); }
+function appleSearchURL(brand){ if(origin) return "https://maps.apple.com/?q="+encodeURIComponent(brand)+"&ll="+encodeURIComponent(origin.lat+","+origin.lon); return "https://maps.apple.com/?q="+encodeURIComponent(brand); }
+function destParam(loc){ return (typeof loc.lat==="number"&&typeof loc.lon==="number") ? (loc.lat+","+loc.lon) : (loc.name+" "+loc.addr); }
+function dirURL(loc){ var d=encodeURIComponent(destParam(loc)); if(origin) return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(originParam())+"&destination="+d; return "https://www.google.com/maps/dir/?api=1&destination="+d; }
+function appleDirURL(loc){ var d=encodeURIComponent(destParam(loc)); if(origin) return "https://maps.apple.com/?saddr="+encodeURIComponent(originParam())+"&daddr="+d+"&dirflg=d"; return "https://maps.apple.com/?daddr="+d+"&dirflg=d"; }
+/* ---------- Live global place resolution (Overpass, keyless) ---------- */
+function brandQueryTerms(brand){ return brand.replace(/([.+*?^$()|[\]{}\\])/g,"\\$1").replace(/['’]/g,"'?").replace(/\s+/g,"\\s+"); }
+function overpassQuery(brand,lat,lon,radius){
+  var term=brandQueryTerms(brand).replace(/"/g,"");
+  return "[out:json][timeout:20];(node[\"brand\"~\""+term+"\",i](around:"+radius+","+lat+","+lon+");way[\"brand\"~\""+term+"\",i](around:"+radius+","+lat+","+lon+");node[\"name\"~\"^"+term+"\",i](around:"+radius+","+lat+","+lon+");way[\"name\"~\"^"+term+"\",i](around:"+radius+","+lat+","+lon+"););out center 12;";
+}
+function addrFromTags(tags,name){
+  tags=tags||{}; var parts=[];
+  if(tags["addr:housenumber"]||tags["addr:street"]) parts.push(((tags["addr:housenumber"]||"")+" "+(tags["addr:street"]||"")).trim());
+  var city=tags["addr:city"]||tags["addr:suburb"]||tags["addr:town"]||tags["addr:village"]||"";
+  if(city) parts.push(city);
+  if(tags["addr:postcode"]) parts.push(tags["addr:postcode"]);
+  if(tags["addr:country"]) parts.push(tags["addr:country"]);
+  return parts.length?parts.join(", "):(name+" — address details in your maps app");
+}
+function fetchOverpass(brand,lat,lon,radius){
+  var q=overpassQuery(brand,lat,lon,radius);
+  var eps=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"];
+  function tryEp(i){
+    if(i>=eps.length) return Promise.reject(new Error("overpass unavailable"));
+    return fetch(eps[i],{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"data="+encodeURIComponent(q)})
+      .then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); })
+      .catch(function(e){ return tryEp(i+1); });
+  }
+  return tryEp(0).then(function(j){
+    var out=[];
+    (j.elements||[]).forEach(function(el){
+      var la=(typeof el.lat==="number")?el.lat:(el.center&&el.center.lat), lo=(typeof el.lon==="number")?el.lon:(el.center&&el.center.lon);
+      if(typeof la!=="number"||typeof lo!=="number") return;
+      var nm=(el.tags&&(el.tags.name||el.tags.brand))||brand;
+      out.push({name:nm, addr:addrFromTags(el.tags,nm), lat:la, lon:lo});
+    });
+    return out;
+  });
+}
+function resolveBrand(brand){
+  if(!origin) return Promise.resolve([]);
+  var key=brand+"@"+origin.lat.toFixed(3)+","+origin.lon.toFixed(3);
+  if(resolvedCache[key]) return Promise.resolve(resolvedCache[key]);
+  var radii=[5000,25000,100000];
+  function step(i){
+    if(i>=radii.length) return Promise.resolve([]);
+    return fetchOverpass(brand,origin.lat,origin.lon,radii[i]).then(function(locs){
+      if(locs.length){ locs.forEach(function(l){ l.dist=haversine(origin.lat,origin.lon,l.lat,l.lon); }); locs.sort(function(a,b){return a.dist-b.dist;}); var top=locs.slice(0,6); resolvedCache[key]=top; return top; }
+      return step(i+1);
+    }).catch(function(){ return step(i+1); });
+  }
+  return step(0);
+}
+window.__resolveBrand=resolveBrand;
+function geocodePlace(q){
+  return fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&q="+encodeURIComponent(q))
+    .then(function(r){ return r.json(); })
+    .then(function(j){ if(j&&j[0]) return {lat:parseFloat(j[0].lat), lon:parseFloat(j[0].lon), label:(j[0].display_name||q).split(",").slice(0,3).join(",")}; return null; });
+}
+window.__geocodePlace=geocodePlace;
+function setOrigin(lat,lon,label){
+  origin={lat:lat,lon:lon,label:label};
+  $("originLabel").textContent="Starting point: "+label+" ("+lat.toFixed(4)+", "+lon.toFixed(4)+") · Finding the real nearest places around you";
+  if(window.renderSocial) window.renderSocial();
+}
+window.__setOrigin=setOrigin;
 /* ---------- Fuzzy matching: typos, phonetics, near-misses ---------- */
 function lev(a,b){ var m=a.length,n=b.length,i,j,d=[]; if(!m) return n; if(!n) return m; for(i=0;i<=m;i++) d[i]=[i]; for(j=0;j<=n;j++) d[0][j]=j; for(i=1;i<=m;i++){ for(j=1;j<=n;j++){ d[i][j]=Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); } } return d[m][n]; }
 function phon(s){ return s.replace(/ph/g,"f").replace(/ck/g,"k").replace(/[^a-z0-9 ]/g,"").replace(/(.)\1+/g,"$1").replace(/[aeiou]/g,function(c,i){ return i===0?c:""; }); }
@@ -996,6 +1035,7 @@ function fallbackPins(el, points){
 window.__fallbackPins=fallbackPins;
 function drawMap(locs){
   var fresh=ensureMap();
+  if(!origin){ if(map){ try{ map.setView([20,0],2); }catch(e){} } return; }
   if(!map){
     var pts0=[{lat:origin.lat,lon:origin.lon,label:"📍 You — "+origin.label}];
     (locs||[]).forEach(function(l,i){ if(typeof l.lat==="number") pts0.push({lat:l.lat,lon:l.lon,label:(i+1)+". "+current.entry.brand}); });
@@ -1015,15 +1055,10 @@ function drawMap(locs){
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ try{ map.invalidateSize(); }catch(e){} }); });
 }
 /* ---------- Render result ---------- */
-function sortedLocs(brand){
-  var locs=(LOCATIONS[brand]||[]).slice();
-  /* your claimed favorite for this brand goes first */
-  custom.forEach(function(r){
-    if(r.brand===brand&&r.addr){ locs.unshift({name:"👑 Your claimed "+brand, addr:r.addr, lat:r.lat, lon:r.lon, customAddr:true}); }
-  });
-  locs=locs.filter(function(l){ return (typeof l.lat==="number"&&typeof l.lon==="number")||l.customAddr; });
-  locs.forEach(function(l){ l.dist=(typeof l.lat==="number")?haversine(origin.lat,origin.lon,l.lat,l.lon):null; });
-  locs.sort(function(a,b){ if(a.customAddr) return -1; if(b.customAddr) return 1; return (a.dist||0)-(b.dist||0); });
+function claimedLocs(brand){
+  var locs=[];
+  custom.forEach(function(r){ if(r.brand===brand&&r.addr){ locs.unshift({name:"👑 Your claimed "+brand, addr:r.addr, lat:(typeof r.lat==="number"?r.lat:null), lon:(typeof r.lon==="number"?r.lon:null), customAddr:true}); } });
+  locs.forEach(function(l){ l.dist=(typeof l.lat==="number"&&origin)?haversine(origin.lat,origin.lon,l.lat,l.lon):null; });
   return locs;
 }
 function decode(raw){
@@ -1044,43 +1079,58 @@ function decodeEntry(e, raw, conf){
   $("guesses").classList.remove("show");
   no.classList.remove("show");
   current={slang:raw, entry:e, conf:conf||"Exact match"};
-  var locs=sortedLocs(e.brand);
-  current.locs=locs;
-  $("heardPhrase").textContent="“"+raw+"”";
+  $("heardPhrase").textContent="\u201C"+raw+"\u201D";
   $("heardMeans").innerHTML = e.type==="slogan"
     ? "That slogan belongs to <b>"+esc(e.brand)+"</b>. Obviously. 🎯"
     : (e.type==="unfiltered"
-      ? "“"+esc(raw)+"” → <b>"+esc(e.brand)+"</b>. Obviously. 😏"
+      ? "\u201C"+esc(raw)+"\u201D \u2192 <b>"+esc(e.brand)+"</b>. Obviously. 😏"
       : "You mean <b>"+esc(e.brand)+"</b> 🎯");
   $("heardNote").textContent=e.note;
   $("heardConf").textContent=(e.mine?"★ Your own slang · ":"")+current.conf+" · "+e.cat;
   $("mapTitle").textContent="Closest "+e.brand;
-  $("mapSub").textContent = locs.length
-    ? "Starting from "+origin.label+" — nearest first, verified Troy-area addresses."
-    : "Sammy's doesn't keep a verified address for "+e.brand+" near "+origin.label+" yet — so instead of guessing, here's the live nearest result in your maps app:";
   $("openInMaps").href=mapsSearchURL(e.brand);
   $("openInApple").href=appleSearchURL(e.brand);
   var list=$("locList"); list.innerHTML="";
-  if(locs.length){
-    locs.forEach(function(l,i){
-      var d=document.createElement("div"); d.className="loc"+(i===0?" best":""); d.style.setProperty("--i",Math.min(i,8));
-      var meta=(typeof l.dist==="number")
-        ? "<span class='pill hot'>"+l.dist.toFixed(1)+" mi away</span><span class='pill'>~"+driveMins(l.dist)+" min drive</span><span class='pill'>from "+origin.label+"</span>"
-        : "<span class='pill hot'>👑 Your claimed favorite</span><span class='pill'>directions go straight to this address</span>";
-      d.innerHTML="<div class='rank'>"+(i+1)+"</div><div class='loc-main'><div class='loc-name'>"+esc(l.name)+(i===0&&!l.customAddr?" ⭐ Closest":"")+"</div><div class='loc-addr'>"+esc(l.addr)+"</div><div class='loc-meta'>"+meta+"</div><div class='btns'><a class='btn primary' target='_blank' rel='noopener' href='"+dirURL(l)+"'>🧭 Directions</a><button class='btn ghost' type='button' data-share='"+i+"'>↗ Share</button><button class='btn ghost' type='button' data-card='"+i+"'>📸 Share card</button></div></div>";
-      list.appendChild(d);
-    });
-    list.querySelectorAll("[data-share]").forEach(function(b){ b.addEventListener("click",function(){ shareFind(locs[+b.getAttribute("data-share")]); }); });
-    list.querySelectorAll("[data-card]").forEach(function(b){ b.addEventListener("click",function(){ if(window.makeShareCard) window.makeShareCard(current.slang, current.entry.brand, locs[+b.getAttribute("data-card")]); }); });
+  var claimed=claimedLocs(e.brand);
+  current.locs=claimed.slice();
+  function renderLocs(locs,note){
+    current.locs=locs; list.innerHTML="";
+    $("mapSub").textContent=note;
+    if(locs.length){
+      locs.forEach(function(l,i){
+        var d=document.createElement("div"); d.className="loc"+(i===0?" best":""); d.style.setProperty("--i",Math.min(i,8));
+        var meta=(typeof l.dist==="number"&&l.dist!==null)
+          ? "<span class='pill hot'>"+l.dist.toFixed(1)+" mi away</span><span class='pill'>~"+driveMins(l.dist)+" min drive</span><span class='pill'>from "+esc(origin?origin.label:"your starting point")+"</span>"
+          : "<span class='pill hot'>👑 Your claimed favorite</span><span class='pill'>directions go straight to this address</span>";
+        d.innerHTML="<div class='rank'>"+(i+1)+"</div><div class='loc-main'><div class='loc-name'>"+esc(l.name)+(i===0&&!l.customAddr?" ⭐ Closest":"")+"</div><div class='loc-addr'>"+esc(l.addr)+"</div><div class='loc-meta'>"+meta+"</div><div class='btns'><a class='btn primary' target='_blank' rel='noopener' href='"+dirURL(l)+"'>🧭 Directions</a><a class='btn ghost' target='_blank' rel='noopener' href='"+appleDirURL(l)+"'>🍎 Apple Maps</a><button class='btn ghost' type='button' data-share='"+i+"'>↗ Share</button><button class='btn ghost' type='button' data-card='"+i+"'>📸 Share card</button></div></div>";
+        list.appendChild(d);
+      });
+      list.querySelectorAll("[data-share]").forEach(function(b){ b.addEventListener("click",function(){ shareFind(locs[+b.getAttribute("data-share")]); }); });
+      list.querySelectorAll("[data-card]").forEach(function(b){ b.addEventListener("click",function(){ if(window.makeShareCard) window.makeShareCard(current.slang, current.entry.brand, locs[+b.getAttribute("data-card")]); }); });
+    } else {
+      var f=document.createElement("div"); f.className="fallback";
+      f.innerHTML="<b>Find the nearest "+esc(e.brand)+" live:</b><br>One tap opens your maps app centered on your starting point with the real, current closest location — hours, traffic and all.<div class='btns'><a class='btn primary' target='_blank' rel='noopener' href='"+mapsSearchURL(e.brand)+"'>🧭 Nearest "+esc(e.brand)+" in Google Maps</a><a class='btn ghost' target='_blank' rel='noopener' href='"+appleSearchURL(e.brand)+"'>🍎 Apple Maps</a></div>";
+      list.appendChild(f);
+    }
+    drawMap(locs.filter(function(l){ return typeof l.lat==="number"; }));
+    window.__lastFind={slang:raw, brand:e.brand, loc:locs[0]||null, locs:locs};
+    if(window.__onDecoded) window.__onDecoded(window.__lastFind);
+  }
+  if(!origin){
+    $("mapSub").textContent="Set a starting point first — share your location or type any city on Earth above, and Sammy\'s finds the real nearest "+e.brand+" around it. Nothing is guessed and nowhere is the default.";
+    renderLocs(claimed,"Set a starting point first — share your location or type any city on Earth above. No default hometown, ever.");
   } else {
-    var f=document.createElement("div"); f.className="fallback";
-    f.innerHTML="<b>Find the nearest "+esc(e.brand)+" live:</b><br>One tap opens your maps app with the real, current closest location — hours, traffic and all.<div class='btns'><a class='btn primary' target='_blank' rel='noopener' href='"+mapsSearchURL(e.brand)+"'>🧭 Nearest "+esc(e.brand)+" in Maps</a></div>";
-    list.appendChild(f);
+    $("mapSub").textContent="Finding the real nearest "+e.brand+" around "+origin.label+" — live from OpenStreetMap…";
+    if(claimed.length) renderLocs(claimed,"Your claimed spot is pinned first — finding the other real nearest spots around "+origin.label+"…");
+    resolveBrand(e.brand).then(function(found){
+      var all=claimed.slice();
+      found.forEach(function(l){ if(!all.some(function(c){ return c.lat===l.lat&&c.lon===l.lon; })) all.push(l); });
+      all.sort(function(a,b){ if(a.customAddr) return -1; if(b.customAddr) return 1; return (a.dist||0)-(b.dist||0); });
+      if(all.length){ renderLocs(all, found.length?("Starting from "+origin.label+" — nearest first, found live around you (OpenStreetMap)."):("Starting from "+origin.label+" — your claimed spot, plus a live maps search below.")); }
+      else { renderLocs([], "No "+e.brand+" found in OpenStreetMap within 100 km of "+origin.label+" — so instead of guessing, here\'s the live nearest result in your maps app, centered on your coordinates:"); }
+    }).catch(function(){ renderLocs(claimed, "Live place lookup hiccuped — your maps app search below is centered on your coordinates."); });
   }
   res.classList.remove("show"); void res.offsetWidth; res.classList.add("show");
-  drawMap(locs);
-  window.__lastFind={slang:raw, brand:e.brand, loc:locs[0]||null, locs:locs};
-  if(window.__onDecoded) window.__onDecoded(window.__lastFind);
   setTimeout(function(){ res.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"}); }, RM?0:80);
 }
 /* ---------- Share ---------- */
@@ -1128,16 +1178,20 @@ $("locBtn").addEventListener("click",function(){
   if(!navigator.geolocation){ toast("Geolocation isn't available in this browser."); return; }
   toast("Finding you…");
   navigator.geolocation.getCurrentPosition(function(p){
-    origin={lat:p.coords.latitude, lon:p.coords.longitude, label:"your location"};
-    $("originLabel").textContent="Starting point: your location · Distances update automatically";
-    toast("Got you 📍 Distances now start from where you are.");
+    setOrigin(p.coords.latitude, p.coords.longitude, "your GPS location");
+    toast("Got you 📍 Distances now start from exactly where you are.");
     if(current) decode(current.slang);
-  },function(){ toast("Couldn't get your location — still starting from Troy, MI."); },{enableHighAccuracy:true,timeout:10000});
+  },function(){ toast("Couldn't get your location — type any city or place above to set your starting point, anywhere in the world."); },{enableHighAccuracy:true,timeout:10000});
 });
 $("resetLocBtn").addEventListener("click",function(){
-  origin={lat:42.56239, lon:-83.15408, label:"Troy, MI"};
-  $("originLabel").textContent="Starting point: Troy, MI · Distances are straight-line miles with estimated drive times";
-  if(current) decode(current.slang); toast("Back to Troy, MI ⌂");
+  origin=null; resolvedCache={};
+  $("originLabel").textContent="No starting point set — share your location or type a city, anywhere on Earth.";
+  if(current) decode(current.slang); toast("Starting point cleared 🌍 Nowhere is the default.");
+});
+$("cityForm").addEventListener("submit",function(ev){
+  ev.preventDefault(); var v=$("cityInput").value.trim(); if(!v) return;
+  toast("Looking up "+v+"…");
+  geocodePlace(v).then(function(g){ if(!g){ toast("Couldn\'t find that place — try a fuller name."); return; } setOrigin(g.lat,g.lon,g.label); toast("Starting from "+g.label+" 🌍"); if(current) decode(current.slang); if(window.renderSocial) window.renderSocial(); }).catch(function(){ toast("Place lookup hiccuped — try again."); });
 });
 /* ---------- Dictionary ---------- */
 var cats=["All","Warehouse","Big Box","Fast Food","Coffee","Grocery","Home & Auto","Convenience","Fitness","Slogans","Unfiltered","My Slang"];
@@ -1191,12 +1245,13 @@ rotBox.addEventListener("click",rotTry);
 rotBox.addEventListener("keydown",function(ev){ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); rotTry(); } });
 /* ---------- Public API for the social-map layer ---------- */
 window.SAMMYS={
-  entries:allEntries, locations:LOCATIONS,
+  entries:allEntries, locations:LOCATIONS, resolveBrand:resolveBrand, geocodePlace:geocodePlace, setOrigin:setOrigin, dirURL:dirURL, appleDirURL:appleDirURL, mapsSearchURL:mapsSearchURL, appleSearchURL:appleSearchURL,
   getCustom:function(){ return custom; },
   addCustom:function(rec){ custom.unshift(rec); saveCustom(custom); renderMine(); renderDict(); },
   saveCustom:function(){ saveCustom(custom); },
   decode:decode, decodeEntry:decodeEntry, toast:toast,
-  getOrigin:function(){ return origin; },
+  getOrigin:function(){ return origin||{lat:20,lon:0,label:"the whole planet"}; },
+  hasOrigin:function(){ return !!origin; },
   haversine:haversine, driveMins:driveMins
 };
 renderMine(); renderDict();
@@ -1229,7 +1284,7 @@ var smap=null, smapFresh=false;
 window.renderSocial=function(){
   renderClaimsBoard();
   if(typeof L==="undefined"){
-    var pts=[], o=A.getOrigin(); pts.push({lat:o.lat,lon:o.lon,label:"📍 You"});
+    var pts=[], o=A.getOrigin(); if(A.hasOrigin&&A.hasOrigin()) pts.push({lat:o.lat,lon:o.lon,label:"📍 You"});
     Object.keys(A.locations).forEach(function(brand){ var s=slangFor(brand); A.locations[brand].forEach(function(loc){ pts.push({lat:loc.lat,lon:loc.lon,label:s.label}); }); });
     A.getCustom().forEach(function(r){ if(r.addr&&typeof r.lat==="number") pts.push({lat:r.lat,lon:r.lon,label:"👑 "+r.slang}); });
     if(window.__fallbackPins) window.__fallbackPins($("socialMap"), pts);
@@ -1255,7 +1310,7 @@ window.renderSocial=function(){
       pts.push([r.lat,r.lon]);
     }
   });
-  if(pts.length){ flyB2(smap,pts,smapFresh); smapFresh=false; }
+  if(pts.length){ flyB2(smap,pts,smapFresh); smapFresh=false; } else { try{ smap.setView([20,0],2); }catch(e){} }
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ try{ smap.invalidateSize(); }catch(e){} }); });
 };
 function renderClaimsBoard(){
@@ -1315,7 +1370,7 @@ function showShared(data){
 $("exitShared").addEventListener("click",function(){ $("sharedView").classList.remove("show"); history.replaceState(null,"",location.pathname+location.search); window.scrollTo({top:0,behavior:"smooth"}); });
 /* ---------- Starter packs ---------- */
 var PACKS=[
- {name:"Detroit Pack 🏙️", desc:"Metro Detroit, the way locals actually talk.", items:[["Sammy's","Sam's Club"],["Timmy's","Tim Hortons"],["Meijer's","Meijer"],["Kroger's","Kroger"],["Little Sleazers","Little Caesars"],["Home Cheapo","The Home Depot"]]},
+ {name:"Local Legends Pack 🏙️", desc:"Hometown favorites, the way regulars actually talk — one pack among many, valid anywhere.", items:[["Sammy's","Sam's Club"],["Timmy's","Tim Hortons"],["Meijer's","Meijer"],["Kroger's","Kroger"],["Little Sleazers","Little Caesars"],["Home Cheapo","The Home Depot"]]},
  {name:"College Town Pack 🎓", desc:"Funded by dining dollars and bad decisions.", items:[["Mick Dicks","McDonald's"],["Starfucks","Starbucks"],["Taco Smell","Taco Bell"],["The Five Store","Five Below"],["DG","Dollar General"],["Sev","7-Eleven"]]},
  {name:"Late Night Pack 🌙", desc:"Everything open after midnight, named accordingly.", items:[["Taco Hell","Taco Bell"],["Jack in the Crack","Jack in the Box"],["Sliders Place","White Castle"],["Wally World","Walmart"],["The Queen","Dairy Queen"]]},
  {name:"Road Trip Pack 🚗", desc:"Highway exits, gas stations, and one giant orange store.", items:[["Wally World","Walmart"],["Speedy","Speedway"],["The K","Circle K"],["The Drive-In","Sonic Drive-In"],["The Orange Store","The Home Depot"],["B-Dubs","Buffalo Wild Wings"]]}
@@ -1361,9 +1416,9 @@ window.makeShareCard=function(slang,brand,loc){
   },"image/png");
 };
 $("cardBtn2").addEventListener("click",function(){
-  var locs=A.locations["Sam's Club"], o=A.getOrigin(), best=null;
-  locs.forEach(function(l){ var d=A.haversine(o.lat,o.lon,l.lat,l.lon); if(!best||d<best.dist) best={name:l.name,addr:l.addr,dist:d}; });
-  window.makeShareCard("Sammy's","Sam's Club",best);
+  var f=window.__lastFind;
+  if(f){ window.makeShareCard(f.slang,f.brand,f.loc); return; }
+  A.toast("Find a place first up top — then the card uses YOUR nearest spot, wherever you are 🌍");
 });
 /* ---------- Guess-the-Store challenges ---------- */
 function randomEntry(){ var es=A.entries(); return es[Math.floor(Math.random()*es.length)]; }
@@ -1406,11 +1461,12 @@ function speak(text){
 }
 window.__speak=speak;
 function dirURLs(f){
-  var dest=f.loc?(f.loc.name+" "+f.loc.addr):(f.brand+" near "+A.getOrigin().label);
-  var q=encodeURIComponent(dest), o=encodeURIComponent(A.getOrigin().label);
+  var hasO=(A.hasOrigin&&A.hasOrigin()), o=hasO?A.getOrigin():null;
+  var dest=(f.loc&&(typeof f.loc.lat==="number"))?(f.loc.lat+","+f.loc.lon):(f.loc?(f.loc.name+" "+f.loc.addr):f.brand);
+  var q=encodeURIComponent(dest), op=o?encodeURIComponent(o.lat+","+o.lon):null;
   return {
-    apple:"https://maps.apple.com/?saddr="+o+"&daddr="+q+"&dirflg=d",
-    google:"https://www.google.com/maps/dir/?api=1&origin="+o+"&destination="+q,
+    apple: op?("https://maps.apple.com/?saddr="+op+"&daddr="+q+"&dirflg=d"):("https://maps.apple.com/?daddr="+q+"&dirflg=d"),
+    google: op?("https://www.google.com/maps/dir/?api=1&origin="+op+"&destination="+q):("https://www.google.com/maps/dir/?api=1&destination="+q),
     waze:"https://waze.com/ul?q="+q+"&navigate=yes"
   };
 }
@@ -1524,11 +1580,13 @@ function findEntry(raw){
   });
   return bestScore>=55?best:null;
 }
-function locFor(brand){
-  var locs=A.locations[brand]; if(!locs||!locs.length) return null;
-  var o=A.getOrigin(), best=null, bd=1e9;
-  locs.forEach(function(l){var d=A.haversine(o.lat,o.lon,l.lat,l.lon); if(d<bd){bd=d;best={name:l.name,addr:l.addr,lat:l.lat,lon:l.lon,dist:d};}});
-  return best;
+function locFor(brand){ return null; /* sync lookup removed: resolution is live + async, see locForAsync */ }
+function locForAsync(brand){
+  var claimed=null;
+  A.getCustom().forEach(function(r){ if(r.brand===brand&&r.addr&&typeof r.lat==="number") claimed={name:"👑 Your claimed "+brand,addr:r.addr,lat:r.lat,lon:r.lon}; });
+  if(claimed) return Promise.resolve(claimed);
+  if(!(A.hasOrigin&&A.hasOrigin())) return Promise.resolve(null);
+  return A.resolveBrand(brand).then(function(l){ return l&&l.length?l[0]:null; }).catch(function(){ return null; });
 }
 /* HERO SHARE */
 var hs=$("heroShareBtn"); if(hs) hs.addEventListener("click",function(){ shareText("🗣️ My map doesn't use real names. I say “Mick Dicks” and Sammy's — The Slang Maps just knows. Build a slang road trip, steal my nicknames, try to beat my streak: theslangmaps.com"); });
@@ -1542,20 +1600,21 @@ var PRESETS={
 };
 function addStop(raw){
   var e=findEntry(raw); if(!e){A.toast("Sammy's doesn't know “"+raw+"” yet — teach it in My Slang first!"); return false;}
-  var loc=locFor(e.brand);
-  trip.push({slang:e.slang,brand:e.brand,loc:loc});
-  renderTrip(); return true;
+  locForAsync(e.brand).then(function(loc){ trip.push({slang:e.slang,brand:e.brand,loc:loc}); renderTrip(); });
+  return true;
 }
-function tripDest(s){ return s.loc?(s.loc.name+" "+s.loc.addr):(s.brand+" near "+A.getOrigin().label); }
+function tripDest(s){ return s.loc?((typeof s.loc.lat==="number")?(s.loc.lat+","+s.loc.lon):(s.loc.name+" "+s.loc.addr)):s.brand; }
+function tripOriginParam(){ return (A.hasOrigin&&A.hasOrigin())?(A.getOrigin().lat+","+A.getOrigin().lon):null; }
 function renderTrip(){
   var list=$("tripList"); list.innerHTML="";
   if(!trip.length){ list.innerHTML="<div style='color:#a8b4c8;line-height:1.5;padding:8px 2px'>No stops yet. Add your first slang stop above, or tap a preset run — your trip will appear here in order.</div>"; }
-  var totalMi=0, totalMin=0, prev=A.getOrigin();
+  var totalMi=0, totalMin=0, prev=(A.hasOrigin&&A.hasOrigin())?A.getOrigin():null;
   trip.forEach(function(s,i){
     var leg=null;
-    if(s.loc){ leg=A.haversine(prev.lat,prev.lon,s.loc.lat,s.loc.lon); totalMi+=leg; totalMin+=A.driveMins(leg); prev=s.loc; }
+    if(s.loc&&prev){ leg=A.haversine(prev.lat,prev.lon,s.loc.lat,s.loc.lon); totalMi+=leg; totalMin+=A.driveMins(leg); prev=s.loc; }
+    else if(s.loc){ prev=s.loc; }
     var d=document.createElement("div"); d.className="trip-stop"; d.style.setProperty("--i",Math.min(i,8));
-    d.innerHTML="<div class='trip-num'>"+(i+1)+"</div><div class='trip-main'><b>“"+esc(s.slang)+"” → "+esc(s.brand)+"</b><div class='addr'>"+(s.loc?esc(s.loc.addr):"Nearest live result opens in your maps app")+"</div>"+(leg!==null?"<span class='trip-leg'>↳ "+leg.toFixed(1)+" mi · ~"+A.driveMins(leg)+" min from previous</span>":"<span class='trip-leg'>↳ live distance in Maps</span>")+"<div class='btns'><a class='btn primary' target='_blank' rel='noopener' href='https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(A.getOrigin().label)+"&destination="+encodeURIComponent(tripDest(s))+"'>🧭 Directions</a></div></div>";
+    d.innerHTML="<div class='trip-num'>"+(i+1)+"</div><div class='trip-main'><b>“"+esc(s.slang)+"” → "+esc(s.brand)+"</b><div class='addr'>"+(s.loc?esc(s.loc.addr):"Nearest live result opens in your maps app")+"</div>"+(leg!==null?"<span class='trip-leg'>↳ "+leg.toFixed(1)+" mi · ~"+A.driveMins(leg)+" min from previous</span>":"<span class='trip-leg'>↳ live distance in Maps</span>")+"<div class='btns'><a class='btn primary' target='_blank' rel='noopener' href='https://www.google.com/maps/dir/?api=1"+(tripOriginParam()?("&origin="+encodeURIComponent(tripOriginParam())):"")+"&destination="+encodeURIComponent(tripDest(s))+"'>🧭 Directions</a></div></div>";
     var tools=document.createElement("div"); tools.className="trip-tools";
     [["↑",function(){if(i>0){var t=trip[i-1];trip[i-1]=trip[i];trip[i]=t;renderTrip();}}],["↓",function(){if(i<trip.length-1){var t=trip[i+1];trip[i+1]=trip[i];trip[i]=t;renderTrip();}}],["×",function(){trip.splice(i,1);renderTrip();}]].forEach(function(pair){
       var b=document.createElement("button"); b.type="button"; b.textContent=pair[0]; b.setAttribute("aria-label",pair[0]); b.addEventListener("click",pair[1]); tools.appendChild(b);
@@ -1568,13 +1627,13 @@ function renderTrip(){
   [g,a,$("tripShareBtn"),$("tripCardBtn"),$("tripClearBtn")].forEach(function(el){ if(el) el.style.display=has?"inline-flex":"none"; });
   if(has){
     var dests=trip.map(tripDest), dest=dests[dests.length-1], wp=dests.slice(0,-1);
-    var o=encodeURIComponent(A.getOrigin().label);
-    g.href="https://www.google.com/maps/dir/?api=1&origin="+o+"&destination="+encodeURIComponent(dest)+(wp.length?("&waypoints="+encodeURIComponent(wp.join("|"))):"");
-    a.href="https://maps.apple.com/?saddr="+o+"&daddr="+encodeURIComponent(dest)+"&dirflg=d";
+    var op=tripOriginParam(), o=op?encodeURIComponent(op):null;
+    g.href="https://www.google.com/maps/dir/?api=1"+(o?("&origin="+o):"")+"&destination="+encodeURIComponent(dest)+(wp.length?("&waypoints="+encodeURIComponent(wp.join("|"))):"");
+    a.href=o?("https://maps.apple.com/?saddr="+o+"&daddr="+encodeURIComponent(dest)+"&dirflg=d"):("https://maps.apple.com/?daddr="+encodeURIComponent(dest)+"&dirflg=d");
   }
 }
 $("tripForm").addEventListener("submit",function(ev){ev.preventDefault(); var v=$("tripInput").value.trim(); if(!v) return; if(addStop(v)) $("tripInput").value="";});
-document.querySelectorAll("[data-preset]").forEach(function(b){ b.addEventListener("click",function(){ var p=PRESETS[b.getAttribute("data-preset")]||[]; trip=[]; p.forEach(function(s){ var e=findEntry(s); if(e) trip.push({slang:e.slang,brand:e.brand,loc:locFor(e.brand)}); }); renderTrip(); A.toast("Preset loaded! "+trip.length+" stops 🚗"); document.getElementById("roadtrip").scrollIntoView({behavior:"smooth"}); }); });
+document.querySelectorAll("[data-preset]").forEach(function(b){ b.addEventListener("click",function(){ var p=PRESETS[b.getAttribute("data-preset")]||[]; trip=[]; var jobs=p.map(function(s){ var e=findEntry(s); if(!e) return Promise.resolve(); return locForAsync(e.brand).then(function(loc){ trip.push({slang:e.slang,brand:e.brand,loc:loc}); }); }); Promise.all(jobs).then(function(){ renderTrip(); A.toast("Preset loaded! "+trip.length+" stops 🚗"); }); document.getElementById("roadtrip").scrollIntoView({behavior:"smooth"}); }); });
 $("tripClearBtn").addEventListener("click",function(){trip=[];renderTrip();});
 function tripCode(){ return "#t="+enc({v:1,stops:trip.map(function(s){return {s:s.slang,b:s.brand};})}); }
 function tripShareText(){ return "🚗 MY SLANG ROAD TRIP: "+trip.map(function(s,i){return (i+1)+". “"+s.slang+"” ("+s.brand+")";}).join(" → ")+" — built on Sammy's, theslangmaps.com"; }
@@ -1586,7 +1645,7 @@ function showSharedTrip(data){
   $("tripView").classList.add("show"); $("tripView").scrollIntoView({behavior:"smooth"});
 }
 $("tripExitBtn").addEventListener("click",function(){$("tripView").classList.remove("show");});
-$("tripAdoptBtn").addEventListener("click",function(){ if(!sharedTrip) return; trip=[]; sharedTrip.forEach(function(s){ var e=findEntry(s.s)||{slang:s.s,brand:s.b}; trip.push({slang:e.slang,brand:e.brand,loc:locFor(e.brand)}); }); renderTrip(); $("tripView").classList.remove("show"); A.toast("Trip adopted! It's in your builder 🚗"); });
+$("tripAdoptBtn").addEventListener("click",function(){ if(!sharedTrip) return; trip=[]; var jobs=sharedTrip.map(function(s){ var e=findEntry(s.s)||{slang:s.s,brand:s.b}; return locForAsync(e.brand).then(function(loc){ trip.push({slang:e.slang,brand:e.brand,loc:loc}); }); }); Promise.all(jobs).then(function(){ renderTrip(); }); $("tripView").classList.remove("show"); A.toast("Trip adopted! It's in your builder 🚗"); });
 /* import trip codes via existing import box + hash */
 $("importForm").addEventListener("submit",function(){ var v=$("importInput").value||""; var m=v.match(/#t=([A-Za-z0-9\-_]+)/); if(m){ try{ var d=dec(m[1]); if(d&&d.stops) showSharedTrip(d); }catch(e){} } });
 (function(){ var h=location.hash||""; var m=h.match(/#t=([A-Za-z0-9\-_]+)/); if(m){ try{ var d=dec(m[1]); if(d&&d.stops) showSharedTrip(d); }catch(e){} } })();
